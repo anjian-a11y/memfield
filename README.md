@@ -23,6 +23,24 @@
 | `box3/` | 实验分支快照（另一套 core/ops + 专门脚本） |
 | `results_lme_*.jsonl` / `*.log` | 评测结果与运行日志 |
 
+## 可验证性
+
+规则版（不接嵌入模型）在 LME 500 题上的实测，逐题 `hit_rank` 见 `results_lme_rule_500.json`：
+
+| 指标 | R@1 | R@3 | R@5 | R@10 | R@20 |
+|---|---|---|---|---|---|
+| 命中率 | 28.4% | 45.8% | 52.8% | 62.6% | 70.0% |
+
+对照组结果在 `results_lme_m_rule100_qwen030.jsonl`（接嵌入的规则版），可直接按同口径算 R@k 对比。
+
+复跑方式：
+
+```sh
+python3 test_core.py     # 核心单测：11 项全绿（ALL PASS）
+python3 test_ops.py      # 算子单测；已知 1 条 link 类比反超用例在后续参数迭代后失效（待修）
+python3 eval_lme.py      # 重跑 LME，结果写 results_lme_*.json（需自备 data/ 与语料）
+```
+
 ## 未入库内容
 
 以下体积大或属素材，需自行生成：
