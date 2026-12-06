@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+data/
+cache/
+lora_emb_merged/
+corpus/
+*.npz
+*.gguf
+*.safetensors
+*.zip

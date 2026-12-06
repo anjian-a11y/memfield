@@ -1,0 +1,27 @@
+{
+ "head": "concept_head",
+ "src": "data/concept_pairs.json",
+ "cols": [
+  "cos",
+  "t_days",
+  "strength",
+  "specificity",
+  "q_len",
+  "a_len",
+  "q_overlap",
+  "deg"
+ ],
+ "n": 2089012,
+ "auc": 0.6283291517555698,
+ "f1_best": 0.12782774597983101,
+ "th": 0.07270634174346924,
+ "ece_raw": 0.003643936883616454,
+ "ece_cal": 0.0036439327725945165,
+ "T": 0.9999999999999999,
+ "baseline_cos": {
+  "auc": 0.5414571901000627,
+  "f1_best": 0.09595287203294543,
+  "th": 0.6110000014305115
+ },
+ "beats_cos": true
+}

@@ -1,0 +1,27 @@
+{
+ "head": "out_head_v3q",
+ "src": "data/out_pairs_v3.json",
+ "cols": [
+  "cos",
+  "t_days",
+  "strength",
+  "specificity",
+  "valence",
+  "q_len",
+  "a_len",
+  "q_overlap"
+ ],
+ "n": 246621,
+ "auc": 0.863860373560438,
+ "f1_best": 0.4406196213425129,
+ "th": 0.2782102644443529,
+ "ece_raw": 0.01014251926792964,
+ "ece_cal": 0.0031474341834891026,
+ "T": 0.8999999999999999,
+ "baseline_cos": {
+  "auc": 0.6681593182479175,
+  "f1_best": 0.175,
+  "th": 0.705524010658264
+ },
+ "beats_cos": true
+}

@@ -1,0 +1,31 @@
+{
+ "head": "out_head_v3",
+ "src": "data/out_pairs_v3.json",
+ "cols": [
+  "cos",
+  "t_days",
+  "strength",
+  "specificity",
+  "valence",
+  "q_len",
+  "a_len",
+  "q_overlap",
+  "who_user",
+  "pos_sess",
+  "sess_len"
+ ],
+ "n": 246621,
+ "auc": 0.8916016484878376,
+ "f1_best": 0.47055016181229775,
+ "th": 0.1,
+ "ece_raw": 0.007741155661597234,
+ "ece_cal": 0.0029975628359424147,
+ "T": 0.8999999999999999,
+ "baseline_cos": {
+  "auc": 0.6681593182479175,
+  "f1_best": 0.175,
+  "th": 0.705524010658264
+ },
+ "beats_cos": true,
+ "th_note": "1107 v3 排序特征版定案：q_overlap/who_user/pos_sess/sess_len 四列进头（AUC .826→.892），重放器扫参 th=0.10 饱和（500 题 R@5 .962/R@10 .974/R@20 .990，对照 v1 .934/.970/.982）；th 0.10 与 0 全同=闸级零损失区间内取偏高值拦 ambient 噪声"
+}

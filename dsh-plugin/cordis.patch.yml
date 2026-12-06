@@ -1,0 +1,5 @@
+# dsh-memfield bundle patch：一行 insert 挂载 Host 半身。
+- insert:
+    - id: memfield
+      name: 'dsh-memfield'
+      config: {}

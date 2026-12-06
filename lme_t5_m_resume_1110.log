@@ -1,0 +1,408 @@
+=== T5 M档断点续跑 2026-11-10 20:55:46 ===
+=== p03 start 2026-11-10 20:55:46 ===
+[meta] profile=qwen030 env={'MEMFIELD_RULE': '1', 'MEMFIELD_SEED_COS': '0.30', 'MEMFIELD_QINSTR': 'Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: ', 'LME_MAXLEN': '3800', 'LME_CACHE': 'data/embed_cache_qwen030.sqlite3', 'BGE_PORTS': '18091', 'LME_DATA': 'data/lme_m_p03.json', 'LME_CKPT': 'data/lme_rows_m_rule.jsonl'}
+[ckpt] data/lme_rows_m_rule.jsonl 命中 182 条断点（含 meta）
+[32/50] f0e564bc multi-session                rank=1 atoms=20008 (40.1s)
+[33/50] 078150f1 multi-session                rank=3 atoms=20039 (35.2s)
+[34/50] 8cf4d046 multi-session                rank=4 atoms=19839 (33.3s)
+[35/50] a346bb18 multi-session                rank=1 atoms=20254 (30.8s)
+[36/50] 37f165cf multi-session                rank=1 atoms=20032 (35.5s)
+[37/50] 8e91e7d9 multi-session                rank=5 atoms=20062 (31.6s)
+[38/50] 87f22b4a multi-session                rank=1 atoms=20017 (31.4s)
+[39/50] e56a43b9 multi-session                rank=1 atoms=19846 (33.1s)
+[40/50] efc3f7c2 multi-session                rank=3 atoms=19991 (31.8s)
+[41/50] 21d02d0d multi-session                rank=1 atoms=19895 (31.7s)
+[42/50] 2311e44b_abs multi-session                rank=3 atoms=20416 (31.0s)
+[43/50] 6456829e_abs multi-session                rank=1 atoms=20073 (31.8s)
+[44/50] e5ba910e_abs multi-session                rank=1 atoms=20051 (29.0s)
+[45/50] a96c20ee_abs multi-session                rank=1 atoms=19763 (29.1s)
+[46/50] ba358f49_abs multi-session                rank=1 atoms=20308 (29.4s)
+[47/50] 09ba9854_abs multi-session                rank=1 atoms=19793 (30.3s)
+[48/50] 6a1eabeb knowledge-update             rank=2 atoms=19497 (32.0s)
+[49/50] 6aeb4375 knowledge-update             rank=1 atoms=19948 (35.5s)
+[50/50] 830ce83f knowledge-update             rank=1 atoms=19890 (30.9s)
+
+=== 规则版累计 n=181（本次 50 题，跳过 abstention 0）===
+qtype                           n    R@5   R@10   R@20
+multi-session                  55  0.909  0.945  0.982
+single-session-assistant       56  0.982  0.982  0.982
+single-session-user            70  0.843  0.957  0.986
+ALL                           181  0.906  0.961  0.983
+=== p03 rc=0 2026-11-10 21:06:02 ===
+=== p04 start 2026-11-10 21:06:02 ===
+[meta] profile=qwen030 env={'MEMFIELD_RULE': '1', 'MEMFIELD_SEED_COS': '0.30', 'MEMFIELD_QINSTR': 'Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: ', 'LME_MAXLEN': '3800', 'LME_CACHE': 'data/embed_cache_qwen030.sqlite3', 'BGE_PORTS': '18091', 'LME_DATA': 'data/lme_m_p04.json', 'LME_CKPT': 'data/lme_rows_m_rule.jsonl'}
+[ckpt] data/lme_rows_m_rule.jsonl 命中 201 条断点（含 meta）
+[1/50] 852ce960 knowledge-update             rank=1 atoms=20062 (35.5s)
+[2/50] 945e3d21 knowledge-update             rank=1 atoms=20070 (32.2s)
+[3/50] d7c942c3 knowledge-update             rank=1 atoms=19492 (28.0s)
+[4/50] 71315a70 knowledge-update             rank=1 atoms=19516 (27.9s)
+[5/50] 89941a93 knowledge-update             rank=1 atoms=20155 (31.7s)
+[6/50] ce6d2d27 knowledge-update             rank=1 atoms=20564 (31.6s)
+[7/50] 9ea5eabc knowledge-update             rank=1 atoms=20746 (34.4s)
+[8/50] 07741c44 knowledge-update             rank=1 atoms=20563 (33.3s)
+[9/50] a1eacc2a knowledge-update             rank=1 atoms=19474 (27.6s)
+[10/50] 184da446 knowledge-update             rank=1 atoms=19747 (27.8s)
+[11/50] 031748ae knowledge-update             rank=1 atoms=20111 (28.8s)
+[12/50] 4d6b87c8 knowledge-update             rank=1 atoms=20058 (34.0s)
+[13/50] 0f05491a knowledge-update             rank=1 atoms=19943 (27.3s)
+[14/50] 08e075c7 knowledge-update             rank=1 atoms=20300 (26.5s)
+[15/50] f9e8c073 knowledge-update             rank=1 atoms=19941 (29.3s)
+[16/50] 41698283 knowledge-update             rank=5 atoms=19341 (29.8s)
+[17/50] 2698e78f knowledge-update             rank=1 atoms=19332 (29.0s)
+[18/50] b6019101 knowledge-update             rank=1 atoms=19667 (29.1s)
+[19/50] 45dc21b6 knowledge-update             rank=1 atoms=20181 (31.9s)
+[20/50] 5a4f22c0 knowledge-update             rank=1 atoms=19393 (26.1s)
+[21/50] 6071bd76 knowledge-update             rank=1 atoms=19954 (28.1s)
+[22/50] e493bb7c knowledge-update             rank=1 atoms=19345 (30.9s)
+[23/50] 618f13b2 knowledge-update             rank=1 atoms=20327 (30.6s)
+[24/50] 72e3ee87 knowledge-update             rank=1 atoms=19605 (30.5s)
+[25/50] c4ea545c knowledge-update             rank=5 atoms=19636 (32.2s)
+[26/50] 01493427 knowledge-update             rank=1 atoms=20324 (33.2s)
+[27/50] 6a27ffc2 knowledge-update             rank=1 atoms=20092 (30.7s)
+[28/50] 2133c1b5 knowledge-update             rank=1 atoms=20339 (32.8s)
+[29/50] 18bc8abd knowledge-update             rank=2 atoms=19623 (31.2s)
+[30/50] db467c8c knowledge-update             rank=1 atoms=20725 (28.1s)
+[31/50] 7a87bd0c knowledge-update             rank=4 atoms=19501 (27.8s)
+[32/50] e61a7584 knowledge-update             rank=1 atoms=19619 (27.4s)
+[33/50] 1cea1afa knowledge-update             rank=2 atoms=19660 (25.6s)
+[34/50] ed4ddc30 knowledge-update             rank=1 atoms=19116 (25.1s)
+[35/50] 8fb83627 knowledge-update             rank=1 atoms=19930 (25.4s)
+[36/50] b01defab knowledge-update             rank=1 atoms=19609 (25.2s)
+[37/50] 22d2cb42 knowledge-update             rank=1 atoms=20319 (26.7s)
+[38/50] 0e4e4c46 knowledge-update             rank=1 atoms=20369 (26.0s)
+[39/50] 4b24c848 knowledge-update             rank=1 atoms=19632 (25.3s)
+[40/50] 7e974930 knowledge-update             rank=1 atoms=19696 (23.4s)
+[41/50] 603deb26 knowledge-update             rank=1 atoms=19970 (29.2s)
+[42/50] 59524333 knowledge-update             rank=1 atoms=19792 (27.2s)
+[43/50] 5831f84d knowledge-update             rank=1 atoms=19657 (24.6s)
+[44/50] eace081b knowledge-update             rank=1 atoms=19365 (27.0s)
+[45/50] affe2881 knowledge-update             rank=1 atoms=20859 (26.7s)
+[46/50] 50635ada knowledge-update             rank=1 atoms=19919 (25.1s)
+[47/50] e66b632c knowledge-update             rank=1 atoms=19390 (22.9s)
+[48/50] 0ddfec37 knowledge-update             rank=1 atoms=19953 (26.9s)
+[49/50] f685340e knowledge-update             rank=1 atoms=19091 (26.8s)
+[50/50] cc5ded98 knowledge-update             rank=1 atoms=19505 (25.8s)
+
+=== 规则版累计 n=200（本次 50 题，跳过 abstention 0）===
+qtype                           n    R@5   R@10   R@20
+knowledge-update                3  1.000  1.000  1.000
+multi-session                  71  0.930  0.958  0.986
+single-session-assistant       56  0.982  0.982  0.982
+single-session-user            70  0.843  0.957  0.986
+ALL                           200  0.915  0.965  0.985
+=== p04 rc=0 2026-11-10 21:29:55 ===
+=== p05 start 2026-11-10 21:29:55 ===
+[meta] profile=qwen030 env={'MEMFIELD_RULE': '1', 'MEMFIELD_SEED_COS': '0.30', 'MEMFIELD_QINSTR': 'Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: ', 'LME_MAXLEN': '3800', 'LME_CACHE': 'data/embed_cache_qwen030.sqlite3', 'BGE_PORTS': '18091', 'LME_DATA': 'data/lme_m_p05.json', 'LME_CKPT': 'data/lme_rows_m_rule.jsonl'}
+[ckpt] data/lme_rows_m_rule.jsonl 命中 251 条断点（含 meta）
+[1/50] dfde3500 knowledge-update             rank=1 atoms=19798 (31.7s)
+[2/50] 69fee5aa knowledge-update             rank=1 atoms=19854 (25.8s)
+[3/50] 7401057b knowledge-update             rank=1 atoms=19561 (26.8s)
+[4/50] cf22b7bf knowledge-update             rank=1 atoms=19604 (26.9s)
+[5/50] a2f3aa27 knowledge-update             rank=1 atoms=20280 (27.0s)
+[6/50] c7dc5443 knowledge-update             rank=1 atoms=19490 (27.1s)
+[7/50] 06db6396 knowledge-update             rank=1 atoms=19732 (29.7s)
+[8/50] 3ba21379 knowledge-update             rank=1 atoms=19588 (28.0s)
+[9/50] 9bbe84a2 knowledge-update             rank=1 atoms=19507 (29.7s)
+[10/50] 10e09553 knowledge-update             rank=1 atoms=19404 (29.8s)
+[11/50] dad224aa knowledge-update             rank=1 atoms=20942 (29.9s)
+[12/50] ba61f0b9 knowledge-update             rank=1 atoms=19971 (27.1s)
+[13/50] 42ec0761 knowledge-update             rank=1 atoms=19458 (28.7s)
+[14/50] 5c40ec5b knowledge-update             rank=1 atoms=19451 (24.8s)
+[15/50] c6853660 knowledge-update             rank=1 atoms=19362 (23.2s)
+[16/50] 26bdc477 knowledge-update             rank=1 atoms=19838 (24.5s)
+[17/50] 0977f2af knowledge-update             rank=1 atoms=19926 (27.5s)
+[18/50] 6aeb4375_abs knowledge-update             rank=4 atoms=20106 (27.7s)
+[19/50] 031748ae_abs knowledge-update             rank=1 atoms=19907 (25.1s)
+[20/50] 2698e78f_abs knowledge-update             rank=1 atoms=20104 (24.4s)
+[21/50] 2133c1b5_abs knowledge-update             rank=1 atoms=20020 (23.8s)
+[22/50] 0ddfec37_abs knowledge-update             rank=1 atoms=19776 (23.9s)
+[23/50] f685340e_abs knowledge-update             rank=1 atoms=20031 (28.3s)
+[24/50] 89941a94 knowledge-update             rank=1 atoms=19084 (26.8s)
+[25/50] 07741c45 knowledge-update             rank=1 atoms=19436 (28.0s)
+[26/50] gpt4_59149c77 temporal-reasoning           rank=3 atoms=19604 (24.4s)
+[27/50] gpt4_f49edff3 temporal-reasoning           rank=1 atoms=20004 (25.7s)
+[28/50] 71017276 temporal-reasoning           rank=1 atoms=20332 (24.0s)
+[29/50] b46e15ed temporal-reasoning           rank=1 atoms=20162 (24.0s)
+[30/50] gpt4_fa19884c temporal-reasoning           rank=1 atoms=20393 (28.2s)
+[31/50] 0bc8ad92 temporal-reasoning           rank=3 atoms=20229 (29.0s)
+[32/50] af082822 temporal-reasoning           rank=11 atoms=19475 (24.9s)
+[33/50] gpt4_4929293a temporal-reasoning           rank=1 atoms=20032 (23.6s)
+[34/50] gpt4_b5700ca9 temporal-reasoning           rank=1 atoms=19460 (21.9s)
+[35/50] 9a707b81 temporal-reasoning           rank=1 atoms=19855 (25.1s)
+[36/50] gpt4_1d4ab0c9 temporal-reasoning           rank=1 atoms=19480 (24.3s)
+[37/50] gpt4_e072b769 temporal-reasoning           rank=2 atoms=20014 (24.0s)
+[38/50] 0db4c65d temporal-reasoning           rank=1 atoms=19936 (23.3s)
+[39/50] gpt4_1d80365e temporal-reasoning           rank=1 atoms=19834 (24.6s)
+[40/50] gpt4_7f6b06db temporal-reasoning           rank=71 atoms=19865 (26.1s)
+[41/50] gpt4_6dc9b45b temporal-reasoning           rank=2 atoms=19915 (23.6s)
+[42/50] gpt4_8279ba02 temporal-reasoning           rank=7 atoms=19541 (22.3s)
+[43/50] gpt4_18c2b244 temporal-reasoning           rank=2 atoms=19611 (22.1s)
+[44/50] gpt4_a1b77f9c temporal-reasoning           rank=4 atoms=19763 (21.0s)
+[45/50] gpt4_1916e0ea temporal-reasoning           rank=1 atoms=19884 (21.7s)
+[46/50] gpt4_7a0daae1 temporal-reasoning           rank=1 atoms=20349 (21.7s)
+[47/50] gpt4_468eb063 temporal-reasoning           rank=1 atoms=19927 (23.8s)
+[48/50] gpt4_7abb270c temporal-reasoning           rank=1 atoms=20269 (25.1s)
+[49/50] gpt4_1e4a8aeb temporal-reasoning           rank=4 atoms=19558 (24.2s)
+[50/50] gpt4_4fc4f797 temporal-reasoning           rank=1 atoms=19141 (20.9s)
+
+=== 规则版累计 n=250（本次 50 题，跳过 abstention 0）===
+qtype                           n    R@5   R@10   R@20
+knowledge-update               53  1.000  1.000  1.000
+multi-session                  71  0.930  0.958  0.986
+single-session-assistant       56  0.982  0.982  0.982
+single-session-user            70  0.843  0.957  0.986
+ALL                           250  0.932  0.972  0.988
+=== p05 rc=0 2026-11-10 21:51:13 ===
+=== p06 start 2026-11-10 21:51:13 ===
+[meta] profile=qwen030 env={'MEMFIELD_RULE': '1', 'MEMFIELD_SEED_COS': '0.30', 'MEMFIELD_QINSTR': 'Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: ', 'LME_MAXLEN': '3800', 'LME_CACHE': 'data/embed_cache_qwen030.sqlite3', 'BGE_PORTS': '18091', 'LME_DATA': 'data/lme_m_p06.json', 'LME_CKPT': 'data/lme_rows_m_rule.jsonl'}
+[ckpt] data/lme_rows_m_rule.jsonl 命中 301 条断点（含 meta）
+[1/50] 4dfccbf7 temporal-reasoning           rank=2 atoms=19338 (32.3s)
+[2/50] gpt4_61e13b3c temporal-reasoning           rank=1 atoms=20199 (29.3s)
+[3/50] gpt4_45189cb4 temporal-reasoning           rank=12 atoms=19934 (27.7s)
+[4/50] 2ebe6c90 temporal-reasoning           rank=2 atoms=19379 (24.1s)
+[5/50] gpt4_e061b84f temporal-reasoning           rank=9 atoms=19464 (26.4s)
+[6/50] 370a8ff4 temporal-reasoning           rank=1 atoms=19564 (31.2s)
+[7/50] gpt4_d6585ce8 temporal-reasoning           rank=5 atoms=19603 (27.0s)
+[8/50] gpt4_4ef30696 temporal-reasoning           rank=6 atoms=19857 (23.3s)
+[9/50] gpt4_ec93e27f temporal-reasoning           rank=1 atoms=19974 (26.6s)
+[10/50] 6e984301 temporal-reasoning           rank=1 atoms=19691 (24.6s)
+[11/50] 8077ef71 temporal-reasoning           rank=1 atoms=20236 (25.0s)
+[12/50] gpt4_f420262c temporal-reasoning           rank=3 atoms=19444 (23.3s)
+[13/50] gpt4_8e165409 temporal-reasoning           rank=1 atoms=20186 (26.8s)
+[14/50] gpt4_74aed68e temporal-reasoning           rank=1 atoms=19580 (29.1s)
+[15/50] bcbe585f temporal-reasoning           rank=1 atoms=19513 (27.7s)
+[16/50] gpt4_21adecb5 temporal-reasoning           rank=9 atoms=20511 (32.0s)
+[17/50] 5e1b23de temporal-reasoning           rank=1 atoms=20710 (32.7s)
+[18/50] gpt4_98f46fc6 temporal-reasoning           rank=3 atoms=19930 (28.3s)
+[19/50] gpt4_af6db32f temporal-reasoning           rank=1 atoms=19222 (26.2s)
+[20/50] eac54adc temporal-reasoning           rank=1 atoms=19957 (27.9s)
+[21/50] gpt4_7ddcf75f temporal-reasoning           rank=3 atoms=19364 (23.2s)
+[22/50] gpt4_a2d1d1f6 temporal-reasoning           rank=1 atoms=19510 (22.8s)
+[23/50] gpt4_85da3956 temporal-reasoning           rank=1 atoms=20469 (25.8s)
+[24/50] gpt4_b0863698 temporal-reasoning           rank=1 atoms=19567 (22.3s)
+[25/50] gpt4_68e94287 temporal-reasoning           rank=1 atoms=19502 (23.4s)
+[26/50] gpt4_e414231e temporal-reasoning           rank=1 atoms=19694 (24.6s)
+[27/50] gpt4_7ca326fa temporal-reasoning           rank=1 atoms=20128 (26.1s)
+[28/50] gpt4_7bc6cf22 temporal-reasoning           rank=1 atoms=19497 (24.5s)
+[29/50] 2ebe6c92 temporal-reasoning           rank=4 atoms=19791 (26.5s)
+[30/50] gpt4_e061b84g temporal-reasoning           rank=3 atoms=20644 (27.3s)
+[31/50] 71017277 temporal-reasoning           rank=65 atoms=19674 (24.1s)
+[32/50] b46e15ee temporal-reasoning           rank=3 atoms=20039 (26.1s)
+[33/50] gpt4_d6585ce9 temporal-reasoning           rank=4 atoms=19210 (23.4s)
+[34/50] gpt4_1e4a8aec temporal-reasoning           rank=2 atoms=20216 (26.6s)
+[35/50] gpt4_f420262d temporal-reasoning           rank=1 atoms=19781 (24.4s)
+[36/50] gpt4_59149c78 temporal-reasoning           rank=24 atoms=19211 (24.6s)
+[37/50] gpt4_e414231f temporal-reasoning           rank=2 atoms=19797 (26.3s)
+[38/50] gpt4_4929293b temporal-reasoning           rank=8 atoms=19418 (25.4s)
+[39/50] gpt4_468eb064 temporal-reasoning           rank=18 atoms=19253 (24.9s)
+[40/50] gpt4_fa19884d temporal-reasoning           rank=7 atoms=19893 (26.9s)
+[41/50] 9a707b82 temporal-reasoning           rank=11 atoms=20377 (27.7s)
+[42/50] eac54add temporal-reasoning           rank=6 atoms=19955 (24.2s)
+[43/50] 4dfccbf8 temporal-reasoning           rank=12 atoms=19702 (23.3s)
+[44/50] 0bc8ad93 temporal-reasoning           rank=1 atoms=19634 (26.9s)
+[45/50] 6e984302 temporal-reasoning           rank=36 atoms=20124 (23.1s)
+[46/50] gpt4_8279ba03 temporal-reasoning           rank=111 atoms=19476 (24.2s)
+[47/50] gpt4_b5700ca0 temporal-reasoning           rank=3 atoms=19531 (25.2s)
+[48/50] gpt4_68e94288 temporal-reasoning           rank=21 atoms=19751 (24.2s)
+[49/50] gpt4_2655b836 temporal-reasoning           rank=1 atoms=19751 (24.1s)
+[50/50] gpt4_2487a7cb temporal-reasoning           rank=4 atoms=20061 (23.8s)
+
+=== 规则版累计 n=300（本次 50 题，跳过 abstention 0）===
+qtype                           n    R@5   R@10   R@20
+knowledge-update               78  1.000  1.000  1.000
+multi-session                  71  0.930  0.958  0.986
+single-session-assistant       56  0.982  0.982  0.982
+single-session-user            70  0.843  0.957  0.986
+temporal-reasoning             25  0.880  0.920  0.960
+ALL                           300  0.933  0.970  0.987
+=== p06 rc=0 2026-11-10 22:12:53 ===
+=== p07 start 2026-11-10 22:12:53 ===
+[meta] profile=qwen030 env={'MEMFIELD_RULE': '1', 'MEMFIELD_SEED_COS': '0.30', 'MEMFIELD_QINSTR': 'Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: ', 'LME_MAXLEN': '3800', 'LME_CACHE': 'data/embed_cache_qwen030.sqlite3', 'BGE_PORTS': '18091', 'LME_DATA': 'data/lme_m_p07.json', 'LME_CKPT': 'data/lme_rows_m_rule.jsonl'}
+[ckpt] data/lme_rows_m_rule.jsonl 命中 351 条断点（含 meta）
+[1/50] gpt4_76048e76 temporal-reasoning           rank=2 atoms=19872 (29.6s)
+[2/50] gpt4_2312f94c temporal-reasoning           rank=1 atoms=19738 (26.9s)
+[3/50] 0bb5a684 temporal-reasoning           rank=1 atoms=19786 (27.1s)
+[4/50] 08f4fc43 temporal-reasoning           rank=1 atoms=20471 (27.0s)
+[5/50] 2c63a862 temporal-reasoning           rank=1 atoms=20062 (25.9s)
+[6/50] gpt4_385a5000 temporal-reasoning           rank=1 atoms=19764 (24.9s)
+[7/50] 2a1811e2 temporal-reasoning           rank=2 atoms=19778 (24.6s)
+[8/50] bbf86515 temporal-reasoning           rank=1 atoms=19586 (26.4s)
+[9/50] gpt4_5dcc0aab temporal-reasoning           rank=1 atoms=19528 (29.6s)
+[10/50] gpt4_0b2f1d21 temporal-reasoning           rank=1 atoms=20242 (31.3s)
+[11/50] f0853d11 temporal-reasoning           rank=1 atoms=19517 (26.8s)
+[12/50] gpt4_6ed717ea temporal-reasoning           rank=1 atoms=19474 (24.9s)
+[13/50] gpt4_70e84552 temporal-reasoning           rank=1 atoms=20635 (27.3s)
+[14/50] a3838d2b temporal-reasoning           rank=1 atoms=19526 (31.6s)
+[15/50] gpt4_93159ced temporal-reasoning           rank=1 atoms=19529 (31.2s)
+[16/50] gpt4_2d58bcd6 temporal-reasoning           rank=1 atoms=20283 (30.1s)
+[17/50] gpt4_65aabe59 temporal-reasoning           rank=1 atoms=19893 (31.1s)
+[18/50] 982b5123 temporal-reasoning           rank=1 atoms=19894 (29.4s)
+[19/50] b9cfe692 temporal-reasoning           rank=1 atoms=19736 (26.5s)
+[20/50] gpt4_4edbafa2 temporal-reasoning           rank=1 atoms=19871 (26.7s)
+[21/50] c8090214 temporal-reasoning           rank=1 atoms=19467 (26.6s)
+[22/50] gpt4_483dd43c temporal-reasoning           rank=1 atoms=20057 (27.8s)
+[23/50] e4e14d04 temporal-reasoning           rank=1 atoms=19335 (27.9s)
+[24/50] c9f37c46 temporal-reasoning           rank=1 atoms=19349 (27.5s)
+[25/50] gpt4_2c50253f temporal-reasoning           rank=18 atoms=19802 (29.5s)
+[26/50] dcfa8644 temporal-reasoning           rank=1 atoms=18780 (24.5s)
+[27/50] gpt4_b4a80587 temporal-reasoning           rank=1 atoms=19265 (26.2s)
+[28/50] gpt4_9a159967 temporal-reasoning           rank=3 atoms=19465 (26.1s)
+[29/50] cc6d1ec1 temporal-reasoning           rank=1 atoms=20065 (25.5s)
+[30/50] gpt4_8c8961ae temporal-reasoning           rank=1 atoms=20177 (26.5s)
+[31/50] gpt4_d9af6064 temporal-reasoning           rank=1 atoms=19333 (26.8s)
+[32/50] gpt4_7de946e7 temporal-reasoning           rank=1 atoms=19241 (25.8s)
+[33/50] d01c6aa8 temporal-reasoning           rank=5 atoms=20838 (28.1s)
+[34/50] 993da5e2 temporal-reasoning           rank=1 atoms=20292 (25.7s)
+[35/50] a3045048 temporal-reasoning           rank=1 atoms=20551 (29.6s)
+[36/50] gpt4_d31cdae3 temporal-reasoning           rank=1 atoms=19278 (25.4s)
+[37/50] gpt4_cd90e484 temporal-reasoning           rank=1 atoms=19866 (26.9s)
+[38/50] gpt4_88806d6e temporal-reasoning           rank=1 atoms=20300 (27.8s)
+[39/50] gpt4_4cd9eba1 temporal-reasoning           rank=1 atoms=19290 (24.9s)
+[40/50] gpt4_93f6379c temporal-reasoning           rank=1 atoms=19533 (26.6s)
+[41/50] b29f3365 temporal-reasoning           rank=1 atoms=19543 (26.4s)
+[42/50] gpt4_2f56ae70 temporal-reasoning           rank=1 atoms=19307 (26.2s)
+[43/50] 6613b389 temporal-reasoning           rank=1 atoms=20422 (28.2s)
+[44/50] gpt4_78cf46a3 temporal-reasoning           rank=1 atoms=19584 (28.0s)
+[45/50] gpt4_0a05b494 temporal-reasoning           rank=1 atoms=20094 (26.1s)
+[46/50] gpt4_1a1dc16d temporal-reasoning           rank=9 atoms=20488 (28.4s)
+[47/50] gpt4_2f584639 temporal-reasoning           rank=8 atoms=20560 (29.5s)
+[48/50] gpt4_213fd887 temporal-reasoning           rank=1 atoms=19333 (25.8s)
+[49/50] gpt4_5438fa52 temporal-reasoning           rank=13 atoms=19440 (28.1s)
+[50/50] gpt4_c27434e8 temporal-reasoning           rank=2 atoms=19679 (26.6s)
+
+=== 规则版累计 n=350（本次 50 题，跳过 abstention 0）===
+qtype                           n    R@5   R@10   R@20
+knowledge-update               78  1.000  1.000  1.000
+multi-session                  71  0.930  0.958  0.986
+single-session-assistant       56  0.982  0.982  0.982
+single-session-user            70  0.843  0.957  0.986
+temporal-reasoning             75  0.760  0.853  0.920
+ALL                           350  0.900  0.949  0.974
+=== p07 rc=0 2026-11-10 22:35:44 ===
+=== p08 start 2026-11-10 22:35:44 ===
+[meta] profile=qwen030 env={'MEMFIELD_RULE': '1', 'MEMFIELD_SEED_COS': '0.30', 'MEMFIELD_QINSTR': 'Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: ', 'LME_MAXLEN': '3800', 'LME_CACHE': 'data/embed_cache_qwen030.sqlite3', 'BGE_PORTS': '18091', 'LME_DATA': 'data/lme_m_p08.json', 'LME_CKPT': 'data/lme_rows_m_rule.jsonl'}
+[ckpt] data/lme_rows_m_rule.jsonl 命中 401 条断点（含 meta）
+[1/50] gpt4_fe651585 temporal-reasoning           rank=1 atoms=19472 (28.3s)
+[2/50] 8c18457d temporal-reasoning           rank=9 atoms=19952 (26.2s)
+[3/50] gpt4_70e84552_abs temporal-reasoning           rank=1 atoms=19175 (25.8s)
+[4/50] gpt4_93159ced_abs temporal-reasoning           rank=1 atoms=19429 (22.8s)
+[5/50] 982b5123_abs temporal-reasoning           rank=1 atoms=19436 (22.1s)
+[6/50] c8090214_abs temporal-reasoning           rank=2 atoms=19847 (23.4s)
+[7/50] gpt4_c27434e8_abs temporal-reasoning           rank=1 atoms=19674 (22.9s)
+[8/50] gpt4_fe651585_abs temporal-reasoning           rank=1 atoms=19254 (21.2s)
+[9/50] 8a2466db single-session-preference    rank=1 atoms=19938 (23.4s)
+[10/50] 06878be2 single-session-preference    rank=15 atoms=20111 (24.7s)
+[11/50] 75832dbd single-session-preference    rank=83 atoms=20161 (24.0s)
+[12/50] 0edc2aef single-session-preference    rank=8 atoms=19667 (23.4s)
+[13/50] 35a27287 single-session-preference    rank=1 atoms=19853 (24.5s)
+[14/50] 32260d93 single-session-preference    rank=34 atoms=19654 (24.1s)
+[15/50] 195a1a1b single-session-preference    rank=2 atoms=19129 (25.0s)
+[16/50] afdc33df single-session-preference    rank=3 atoms=20540 (25.3s)
+[17/50] caf03d32 single-session-preference    rank=1 atoms=19795 (22.2s)
+[18/50] 54026fce single-session-preference    rank=1 atoms=19636 (22.6s)
+[19/50] 06f04340 single-session-preference    rank=39 atoms=19652 (23.2s)
+[20/50] 6b7dfb22 single-session-preference    rank=2 atoms=20112 (24.8s)
+[21/50] 1a1907b4 single-session-preference    rank=2 atoms=19873 (24.1s)
+[22/50] 09d032c9 single-session-preference    rank=35 atoms=20037 (23.3s)
+[23/50] 38146c39 single-session-preference    rank=2 atoms=19258 (23.7s)
+[24/50] d24813b1 single-session-preference    rank=1 atoms=19482 (23.4s)
+[25/50] 57f827a0 single-session-preference    rank=9 atoms=20217 (25.5s)
+[26/50] 95228167 single-session-preference    rank=20 atoms=20666 (23.9s)
+[27/50] 505af2f5 single-session-preference    rank=1 atoms=20106 (21.9s)
+[28/50] 75f70248 single-session-preference    rank=1 atoms=20457 (24.1s)
+[29/50] d6233ab6 single-session-preference    rank=19 atoms=19935 (22.7s)
+[30/50] 1da05512 single-session-preference    rank=1 atoms=19322 (23.3s)
+[31/50] fca70973 single-session-preference    rank=2 atoms=19957 (24.3s)
+[32/50] b6025781 single-session-preference    rank=3 atoms=19462 (25.1s)
+[33/50] a89d7624 single-session-preference    rank=1 atoms=20868 (25.2s)
+[34/50] b0479f84 single-session-preference    rank=1 atoms=20084 (22.2s)
+[35/50] 1d4e3b97 single-session-preference    rank=1 atoms=19960 (23.1s)
+[36/50] 07b6f563 single-session-preference    rank=1 atoms=19681 (23.0s)
+[37/50] 1c0ddc50 single-session-preference    rank=20 atoms=19802 (27.5s)
+[38/50] 0a34ad58 single-session-preference    rank=2 atoms=20157 (25.3s)
+[39/50] 0a995998 multi-session                rank=1 atoms=19539 (23.4s)
+[40/50] 6d550036 multi-session                rank=39 atoms=21315 (24.9s)
+[41/50] gpt4_59c863d7 multi-session                rank=1 atoms=20083 (23.9s)
+[42/50] b5ef892d multi-session                rank=1 atoms=19707 (23.3s)
+[43/50] e831120c multi-session                rank=1 atoms=19648 (23.4s)
+[44/50] 3a704032 multi-session                rank=3 atoms=20205 (26.0s)
+[45/50] gpt4_d84a3211 multi-session                rank=1 atoms=20370 (28.0s)
+[46/50] aae3761f multi-session                rank=2 atoms=19621 (23.5s)
+[47/50] gpt4_f2262a51 multi-session                rank=3 atoms=19946 (23.8s)
+[48/50] dd2973ad multi-session                rank=1 atoms=19891 (22.8s)
+[49/50] c4a1ceb8 multi-session                rank=1 atoms=20124 (26.0s)
+[50/50] gpt4_a56e767c multi-session                rank=1 atoms=19898 (22.2s)
+
+=== 规则版累计 n=400（本次 50 题，跳过 abstention 0）===
+qtype                           n    R@5   R@10   R@20
+knowledge-update               78  1.000  1.000  1.000
+multi-session                  71  0.930  0.958  0.986
+single-session-assistant       56  0.982  0.982  0.982
+single-session-user            70  0.843  0.957  0.986
+temporal-reasoning            125  0.824  0.896  0.952
+ALL                           400  0.902  0.950  0.978
+=== p08 rc=0 2026-11-10 22:55:50 ===
+=== p09 start 2026-11-10 22:55:50 ===
+[meta] profile=qwen030 env={'MEMFIELD_RULE': '1', 'MEMFIELD_SEED_COS': '0.30', 'MEMFIELD_QINSTR': 'Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: ', 'LME_MAXLEN': '3800', 'LME_CACHE': 'data/embed_cache_qwen030.sqlite3', 'BGE_PORTS': '18091', 'LME_DATA': 'data/lme_m_p09.json', 'LME_CKPT': 'data/lme_rows_m_rule.jsonl'}
+[ckpt] data/lme_rows_m_rule.jsonl 命中 451 条断点（含 meta）
+[1/50] 6cb6f249 multi-session                rank=1 atoms=19772 (27.3s)
+[2/50] 46a3abf7 multi-session                rank=10 atoms=20145 (25.8s)
+[3/50] 36b9f61e multi-session                rank=1 atoms=19948 (26.5s)
+[4/50] 28dc39ac multi-session                rank=3 atoms=19602 (27.1s)
+[5/50] gpt4_2f8be40d multi-session                rank=3 atoms=19708 (27.8s)
+[6/50] 2e6d26dc multi-session                rank=1 atoms=19580 (25.6s)
+[7/50] gpt4_15e38248 multi-session                rank=1 atoms=19783 (27.7s)
+[8/50] 88432d0a multi-session                rank=2 atoms=20136 (30.1s)
+[9/50] 80ec1f4f multi-session                rank=1 atoms=19716 (29.9s)
+[10/50] d23cf73b multi-session                rank=9 atoms=19905 (31.8s)
+[11/50] gpt4_7fce9456 multi-session                rank=1 atoms=19902 (26.7s)
+[12/50] d682f1a2 multi-session                rank=1 atoms=20319 (29.6s)
+[13/50] 7024f17c multi-session                rank=2 atoms=19792 (29.2s)
+[14/50] gpt4_5501fe77 multi-session                rank=1 atoms=19817 (25.7s)
+[15/50] gpt4_2ba83207 multi-session                rank=4 atoms=18967 (21.7s)
+[16/50] 2318644b multi-session                rank=1 atoms=20405 (24.1s)
+[17/50] 2ce6a0f2 multi-session                rank=1 atoms=19320 (23.1s)
+[18/50] gpt4_d12ceb0e multi-session                rank=1 atoms=19854 (24.3s)
+[19/50] 00ca467f multi-session                rank=7 atoms=20200 (26.8s)
+[20/50] b3c15d39 multi-session                rank=1 atoms=19767 (24.5s)
+[21/50] gpt4_31ff4165 multi-session                rank=2 atoms=19439 (23.9s)
+[22/50] eeda8a6d multi-session                rank=1 atoms=20470 (24.2s)
+[23/50] 2788b940 multi-session                rank=19 atoms=20508 (27.6s)
+[24/50] 60bf93ed multi-session                rank=1 atoms=19797 (25.4s)
+[25/50] 9d25d4e0 multi-session                rank=1 atoms=19515 (25.5s)
+[26/50] 129d1232 multi-session                rank=2 atoms=20294 (25.3s)
+[27/50] 60472f9c multi-session                rank=3 atoms=19601 (23.9s)
+[28/50] gpt4_194be4b3 multi-session                rank=1 atoms=20218 (24.5s)
+[29/50] a9f6b44c multi-session                rank=2 atoms=19690 (25.0s)
+[30/50] d851d5ba multi-session                rank=2 atoms=20493 (23.0s)
+[31/50] 5a7937c8 multi-session                rank=1 atoms=19257 (22.4s)
+[32/50] gpt4_ab202e7f multi-session                rank=1 atoms=20195 (24.5s)
+[33/50] gpt4_e05b82a6 multi-session                rank=1 atoms=20032 (23.4s)
+[34/50] gpt4_731e37d7 multi-session                rank=1 atoms=19403 (21.7s)
+[35/50] edced276 multi-session                rank=3 atoms=20464 (23.9s)
+[36/50] 10d9b85a multi-session                rank=5 atoms=20732 (24.7s)
+[37/50] e3038f8c multi-session                rank=1 atoms=20270 (24.5s)
+[38/50] 2b8f3739 multi-session                rank=1 atoms=19848 (23.6s)
+[39/50] 1a8a66a6 multi-session                rank=1 atoms=19908 (23.5s)
+[40/50] c2ac3c61 multi-session                rank=1 atoms=19597 (22.0s)
+[41/50] bf659f65 multi-session                rank=1 atoms=20155 (24.4s)
+[42/50] gpt4_372c3eed multi-session                rank=1 atoms=19630 (21.5s)
+[43/50] gpt4_2f91af09 multi-session                rank=1 atoms=19761 (24.4s)
+[44/50] 81507db6 multi-session                rank=1 atoms=19723 (22.9s)
+[45/50] 88432d0a_abs multi-session                rank=1 atoms=19769 (23.0s)
+[46/50] 80ec1f4f_abs multi-session                rank=2 atoms=20429 (25.4s)
+[47/50] eeda8a6d_abs multi-session                rank=1 atoms=19534 (21.6s)
+[48/50] 60bf93ed_abs multi-session                rank=41 atoms=20518 (23.3s)
+[49/50] edced276_abs multi-session                rank=6 atoms=20371 (23.4s)
+[50/50] gpt4_372c3eed_abs multi-session                rank=1 atoms=20018 (23.1s)
+
+=== 规则版累计 n=450（本次 50 题，跳过 abstention 0）===
+qtype                           n    R@5   R@10   R@20
+knowledge-update               78  1.000  1.000  1.000
+multi-session                  83  0.928  0.952  0.976
+single-session-assistant       56  0.982  0.982  0.982
+single-session-preference      30  0.667  0.733  0.867
+single-session-user            70  0.843  0.957  0.986
+temporal-reasoning            133  0.827  0.902  0.955
+ALL                           450  0.887  0.936  0.969
+=== p09 rc=0 2026-11-10 23:16:43 ===

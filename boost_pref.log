@@ -1,0 +1,7 @@
+[meta] profile=qwen030 env={'MEMFIELD_RULE': '1', 'MEMFIELD_SEED_COS': '0.30', 'MEMFIELD_QINSTR': 'Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: ', 'LME_MAXLEN': '3800', 'LME_CACHE': 'data/embed_cache_qwen030.sqlite3', 'BGE_PORTS': '18091', 'LME_DATA': '/tmp/lme_pref_only.json', 'LME_CKPT': 'data/lme_rows_boost_pref.jsonl'}
+[ckpt] data/lme_rows_boost_pref.jsonl 命中 1 条断点（含 meta）
+[1/1000] 8a2466db single-session-preference    rank=1 atoms=19938 (42.8s)
+[2/1000] 06878be2 single-session-preference    rank=23 atoms=20111 (39.2s)
+[3/1000] 75832dbd single-session-preference    rank=824 atoms=20161 (35.3s)
+[4/1000] 0edc2aef single-session-preference    rank=14 atoms=19667 (34.0s)
+[5/1000] 35a27287 single-session-preference    rank=5 atoms=19853 (34.1s)

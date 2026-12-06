@@ -1,0 +1,26 @@
+{
+ "head": "out_head_v2",
+ "src": "data/out_pairs.json",
+ "cols": [
+  "cos",
+  "t_days",
+  "strength",
+  "specificity",
+  "valence",
+  "q_len",
+  "a_len"
+ ],
+ "n": 244751,
+ "auc": 0.8273804363337842,
+ "f1_best": 0.3278601694915254,
+ "th": 0.4037693512439742,
+ "ece_raw": 0.08189168020420866,
+ "ece_cal": 0.04262151280984557,
+ "T": 0.7,
+ "baseline_cos": {
+  "auc": 0.66194503753398,
+  "f1_best": 0.1558638083228247,
+  "th": 0.6790000200271606
+ },
+ "beats_cos": true
+}

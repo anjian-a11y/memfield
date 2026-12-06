@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>MEMFIELD // 词权网络 3D</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(160deg,#0a1226 0%,#060a18 55%,#04060e 100%);font-family:'SF Mono',Consolas,monospace;color:#9adcf0}
+  #c{position:fixed;inset:0}
+  .hud{position:fixed;z-index:10;pointer-events:none;text-shadow:0 0 10px rgba(0,220,255,.5)}
+  #title{top:18px;left:22px}
+  #title h1{margin:0;font-size:21px;letter-spacing:5px;color:#6ff2ff}
+  #title p{margin:5px 0 0;font-size:11px;color:#4d90ad}
+  #stats{top:18px;right:22px;text-align:right;font-size:11px;line-height:1.9}
+  #stats b{color:#6ff2ff;font-size:14px}
+  #bar{bottom:18px;left:22px;pointer-events:auto}
+  .btn{display:inline-block;margin-right:8px;padding:7px 15px;border:1px solid #1a6a86;border-radius:4px;
+       background:rgba(8,30,46,.85);color:#8fe2f7;font-size:12px;cursor:pointer;letter-spacing:1px;transition:.15s}
+  .btn:hover{background:#0d4a63;box-shadow:0 0 16px rgba(0,230,255,.45)}
+  .btn.on{background:#11739a;color:#f0ffff;border-color:#3fd8ff}
+  #decay{bottom:18px;right:22px;pointer-events:auto;text-align:right;font-size:11px;color:#4d90ad}
+  #decay input{width:225px;accent-color:#3fd8ff;cursor:pointer}
+  #decayVal{color:#ffdf8e;font-size:13px}
+  #card{position:fixed;bottom:66px;right:22px;width:250px;padding:12px 14px;z-index:10;display:none;
+        background:rgba(6,22,36,.94);border:1px solid #1a6a86;border-radius:6px;font-size:11px;box-shadow:0 0 24px rgba(0,180,255,.15)}
+  #card h3{margin:0 0 6px;color:#6ff2ff;font-size:14px}
+  #card .rel{color:#4d90ad;margin:2px 0}
+  #legend{position:fixed;bottom:66px;left:22px;font-size:11px;line-height:2;z-index:10;color:#6db8d4}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle;box-shadow:0 0 8px currentColor}
+  #tip{position:fixed;padding:4px 11px;background:rgba(6,22,36,.96);border:1px solid #1a6a86;border-radius:4px;
+       font-size:11px;pointer-events:none;z-index:20;display:none;color:#c8f2ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud" id="title"><h1>MEMFIELD // 词权网络</h1><p>词即节点 · 关联即权重 · spreading activation</p></div>
+<div class="hud" id="stats">
+  词节点 <b id="sAtom">0</b> · 权重边 <b id="sEdge">0</b><br>
+  激活能量 <b id="sAct">0.00</b> · 模式 <b id="sMode">recall</b>
+</div>
+<div class="hud" id="legend">
+  <span class="dot" style="background:#3fd8ff;color:#3fd8ff"></span>主干边（核心→二级）<br>
+  <span class="dot" style="background:#3dffa2;color:#3dffa2"></span>共现边（Hebbian 共激活）<br>
+  <span class="dot" style="background:#ff6ad5;color:#ff6ad5"></span>类比边（远距关联金矿）
+</div>
+<div class="hud" id="bar">
+  <span class="btn on" id="bMode" onclick="toggleMode()">模式: recall</span>
+  <span class="btn" onclick="randomFire()">随机点火</span>
+  <span class="btn" onclick="resetCam()">重置视角</span>
+</div>
+<div class="hud" id="decay">
+  时间快进（词权重衰减 S(t)=S₀(1+t/7d)^-0.5）<br>
+  <input type="range" min="0" max="1825" value="0" id="decayR" oninput="updateDecay(this.value)">
+  <span id="decayVal">t = 0 天</span>
+</div>
+<div id="card"></div>
+<div id="tip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/* ══════════ 算法常量：逐行复刻 core.py ══════════ */
+const ALPHA_S=.5,GAMMA=.6,BEAM=64,FLOOR=1e-4,BETA=.3;
+const MODE_W={recall:{structural:1.0,coactive:.8,probed:.3},create:{structural:.5,coactive:.7,probed:1.2}};
+const ANALOGICAL_BOOST=1.5;
+
+/* ══════════ 词表：核心 8 → 二级 → 三级（真实项目词汇） ══════════
+   tree: [核心词, [二级词...]]；sub: 二级→[三级词]；co: 共现对；an: 类比对 */
+const CORE=["记忆","权重场","扩散激活","原子","边","衰减","agent","检索"];
+const TREE={
+ "记忆":["Ebbinghaus","间隔重复","遗忘","沉睡","唤醒","巩固"],
+ "权重场":["strength","freshness","confidence","幂律","Hebbian"],
+ "扩散激活":["种子","束状beam","γ^hop","激活值","模式权重"],
+ "原子":["slots","who/what","向量","bge-m3","嵌入"],
+ "边":["structural","coactive","probed","类比","版本链"],
+ "衰减":["τ=7天","α=0.5","下限1e-4"],
+ "agent":["工具循环","MCP","harness","prompt注入"],
+ "检索":["召回","out头重排","LME","recall@20"]};
+const SUB={
+ "Ebbinghaus":["艾宾浩斯曲线"],"间隔重复":["n_reinforced","β=0.3"],"遗忘":["interference"],
+ "巩固":["沉降层SYS"],"Hebbian":["fire-together","共激活对"],"confidence":["MERGE_COS"],
+ "bge-m3":["18088","170seg/s","CUDA"],"嵌入":["float16","1024维"],
+ "structural":["put边界头","F1 .986","域移位"],"coactive":["mind合并头","AUC .980"],
+ "probed":["link头","判死挂账"],"类比":["金矿","创造模式"],"版本链":["superseded_by","永不删"],
+ "召回":["SEED_COS"],"out头重排":["AUC .851"],"LME":["0.44/0.58/0.68"],
+ "prompt注入":["推指针","拉内容","400token"],"工具循环":["bash执行","会话持久化"],
+ "MCP":["两原语","mem.recall"],"原子":["specificity","valence"]};
+const CO=[["记忆","agent"],["记忆","权重场"],["权重场","扩散激活"],["扩散激活","检索"],["边","原子"],
+          ["agent","检索"],["衰减","记忆"],["权重场","agent"]];
+const AN=[["类比","创造模式"],["Ebbinghaus","艾宾浩斯曲线"],["唤醒","沉睡"],["域移位","LME"],["fire-together","mind合并头"],["金矿","link头"]];
+
+/* ══════════ 建网 ══════════ */
+let words=[],wedges=[],wadj={};
+function addWord(text,tier){const id=words.length;
+  words.push({id,text,tier,w:{strength:1,freshness:1},n_reinforced:0});
+  wadj[id]=[];return id;}
+function addWEdge(a,b,etype,conf){const ia=words.findIndex(w=>w.text===a),ib=words.findIndex(w=>w.text===b);
+  if(ia<0||ib<0)return;const id=wedges.length;
+  wedges.push({id,src:ia,dst:ib,etype,conf,analogical:etype==="probed"});wadj[ia].push(id);wadj[ib].push(id);}
+CORE.forEach(c=>addWord(c,0));
+Object.entries(TREE).forEach(([c,subs])=>{subs.forEach(s=>{addWord(s,1);addWEdge(c,s,"structural",.9);});});
+Object.entries(SUB).forEach(([p,leafs])=>{leafs.forEach(l=>{addWord(l,2);addWEdge(p,l,"structural",.72);});});
+CO.forEach(([a,b])=>addWEdge(a,b,"coactive",.75));
+AN.forEach(([a,b])=>addWEdge(a,b,"probed",.55));
+
+/* ══════════ three 场景 ══════════ */
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x060a18,.0075);
+const camera=new THREE.PerspectiveCamera(55,1,.1,3000);camera.position.set(0,40,235);
+const controls=new THREE.OrbitControls(camera,canvas);
+controls.enableDamping=true;controls.dampingFactor=.06;controls.autoRotate=true;controls.autoRotateSpeed=.4;
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();
+scene.add(new THREE.AmbientLight(0x337799,.9));
+const key=new THREE.PointLight(0x77e0ff,1.4,900);key.position.set(120,180,120);scene.add(key);
+/* 星尘 ×2 层 */
+[[3200,1.6,.8,1500],[900,3.2,.35,700]].forEach(([n,size,op,r])=>{
+  const g=new THREE.BufferGeometry(),pos=new Float32Array(n*3);
+  for(let i=0;i<n*3;i++)pos[i]=(Math.random()-.5)*r;
+  g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0x67c8e8,size,transparent:true,opacity:op})));});
+/* 双层球壳网格（震撼感） */
+const shell1=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(118,1)),
+  new THREE.LineBasicMaterial({color:0x0e4a63,transparent:true,opacity:.28}));
+const shell2=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(158,1)),
+  new THREE.LineBasicMaterial({color:0x0a3050,transparent:true,opacity:.16}));
+scene.add(shell1,shell2);
+const root=new THREE.Group();scene.add(root);   // 词网整体（含自转）
+
+/* 发光词纹理 */
+function wordTex(text,color,size){
+  const c=document.createElement('canvas');const fs=size||44;c.width=Math.max(128,text.length*fs*1.15);c.height=fs*2;
+  const x=c.getContext('2d');x.font=`bold ${fs}px "SF Mono",Consolas,monospace`;
+  x.textAlign='center';x.textBaseline='middle';
+  x.shadowColor=color;x.shadowBlur=26;x.fillStyle=color;
+  x.fillText(text,c.width/2,c.height/2);
+  x.shadowBlur=8;x.fillStyle='#ffffff';x.globalAlpha=.9;
+  x.fillText(text,c.width/2,c.height/2);
+  return new THREE.CanvasTexture(c);}
+function glowTex(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
+  const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.3,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);}
+const GLOW=glowTex();
+const TIER_COL=["#8ff4ff","#54d2f5","#3d9cc8"],TIER_SIZE=[52,38,27],TIER_R=[0,62,102];
+
+/* ══════════ 布局：核心球心 / 二级中环 / 三级外壳，子词偏向父词 ══════════ */
+const dirOf=id=>new THREE.Vector3(Math.sin(id*2.1+1),Math.cos(id*1.7)*.75,Math.cos(id*2.9+.6)).normalize();
+words.forEach(w=>{
+  if(w.tier===0){const n=CORE.length,a=w.id/n*Math.PI*2;
+    w.pos=new THREE.Vector3(Math.cos(a)*24,Math.sin(a*2)*8,Math.sin(a)*24);return;}
+  const parent=wedges.find(e=>e.dst===w.id&&e.etype==="structural");
+  const pdir=parent?dirOf(words[parent.src].id):dirOf(w.id);
+  const jitter=new THREE.Vector3((Math.random()-.5),(Math.random()-.5),(Math.random()-.5)).multiplyScalar(.9);
+  w.pos=pdir.clone().add(jitter).normalize().multiplyScalar(TIER_R[w.tier]);});
+
+/* 词 sprite */
+const wordSprites=words.map(w=>{
+  const col=TIER_COL[w.tier],sz=TIER_SIZE[w.tier];
+  const tex=wordTex(w.text,col,sz);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
+  const k=sz/52;sp.scale.set(tex.image.width/tex.image.height*11*k,11*k,1);
+  sp.position.copy(w.pos);root.add(sp);
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:col,transparent:true,
+    opacity:w.tier===0?.5:(w.tier===1?.3:.16),blending:THREE.AdditiveBlending,depthWrite:false}));
+  halo.scale.setScalar(w.tier===0?34:(w.tier===1?20:13));sp.add(halo);
+  sp.userData={halo,baseCol:new THREE.Color(col),w};return sp;});
+wordSprites.forEach(sp=>{root.remove(sp);root.add(sp);});  // 保险（sprite 已在 root）
+
+/* 边 */
+const ETYPE_COL={structural:0x3fd8ff,coactive:0x3dffa2,probed:0xff6ad5};
+const wedgeMeshes=wedges.map(e=>{
+  const pa=words[e.src].pos,pb=words[e.dst].pos;
+  const mid=pa.clone().add(pb).multiplyScalar(.5).normalize().multiplyScalar(Math.max(pa.length(),pb.length())*.92);  // 边外拱
+  const curve=new THREE.QuadraticBezierCurve3(pa,mid,pb);
+  const geo=new THREE.BufferGeometry().setFromPoints(curve.getPoints(24));
+  const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:ETYPE_COL[e.etype],transparent:true,
+    opacity:.14+e.conf*.38}));
+  root.add(line);return line;});
+
+/* ══════════ spread：core.py 复刻（词级，无向图双向传导） ══════════ */
+let mode="recall";
+function computeSpread(seedId){
+  const mw=MODE_W[mode],total={[seedId]:1},hops=[];let frontier={...total};
+  for(let hop=1;hop<=3;hop++){
+    const influx={};
+    for(const[aid,act]of Object.entries(frontier))
+      for(const eid of wadj[aid]){const e=wedges[eid],other=e.src==+aid?e.dst:e.src;
+        const w=mw[e.etype]*(e.analogical&&mode==="create"?ANALOGICAL_BOOST:1);
+        const v=act*e.conf*w*Math.pow(GAMMA,hop);
+        influx[other]=(influx[other]||0)+v;}
+    const ks=Object.entries(influx);if(!ks.length)break;
+    const top=ks.sort((a,b)=>b[1]-a[1]).slice(0,BEAM);
+    const arr=[];for(const[aid,v]of top){total[aid]=(total[aid]||0)+v;arr.push([+aid,v]);}
+    hops.push(arr);frontier=Object.fromEntries(top);}
+  return{total,hops};}
+
+/* ══════════ 动画：逐 hop 点亮 + 沿弧流光 + Hebbian ══════════ */
+const tweens=[];
+function fireEdge(eid){const e=wedges[eid],m=wedgeMeshes[eid];
+  const curve=new THREE.QuadraticBezierCurve3(words[e.src].pos,words[e.dst].pos,
+    words[e.src].pos.clone().add(words[e.dst].pos).multiplyScalar(.5).normalize().multiplyScalar(Math.max(words[e.src].pos.length(),words[e.dst].pos.length())*.92));
+  for(let k=0;k<5;k++){
+    const s=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:0xffdf8e,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
+    s.scale.setScalar(7);root.add(s);
+    tweens.push({t:-k*.09,dur:.45,run(q){q=Math.max(0,Math.min(1,q));
+        if(q>=0&&q<=1){s.position.copy(curve.getPoint(q));s.material.opacity=.95*(1-q*.4);}},
+      end(){root.remove(s);}});}
+  m.material.opacity=1;setTimeout(()=>{m.material.opacity=.14+e.conf*.38;},750);}
+function pulse(id,energy){const sp=wordSprites[id],w=words[id];
+  const k=1+Math.min(energy*1.5,1.5);
+  tweens.push({t:0,dur:.7,run(q){const s=1+Math.sin(q*Math.PI)*k*.85;
+      sp.userData.halo.scale.setScalar((w.tier===0?34:w.tier===1?20:13)*s*2.4);
+      sp.userData.halo.material.color.setHex(0xffdf8e);sp.userData.halo.material.opacity=.95;},
+    end(){paintWord(w);}});
+  w.n_reinforced++;w.w.strength+=BETA/(1+w.n_reinforced);}
+function runSpread(seedId){
+  const{total,hops}=computeSpread(seedId);pulse(seedId,1);
+  const lit=new Set([seedId]);
+  hops.forEach((arr,i)=>setTimeout(()=>{arr.forEach(([id,v])=>{pulse(id,v);lit.add(id);
+      for(const eid of wadj[id]){const e=wedges[eid],other=e.src===id?e.dst:e.src;if(lit.has(other))fireEdge(eid);}});
+    document.getElementById('sAct').textContent=Object.values(total).reduce((a,b)=>a+b,0).toFixed(2);
+  },(i+1)*430));
+  setTimeout(()=>{const a=[...lit];                    // Hebbian：共激活对加权重
+    for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){
+      const e=wedges.find(e=>(e.src===a[i]&&e.dst===a[j])||(e.src===a[j]&&e.dst===a[i]));
+      if(e){e.conf=Math.min(1,e.conf+.06);setTimeout(()=>{const m=wedgeMeshes[e.id];
+        m.material.opacity=.95;setTimeout(()=>m.material.opacity=.14+e.conf*.38,500);},1300);}}
+  },(hops.length+1)*430+250);}
+function randomFire(){runSpread(Math.floor(Math.random()*words.length));}
+
+/* ══════════ 衰减可视化 ══════════ */
+function decayS(S,t){return S*Math.pow(1+t/7,-ALPHA_S);}
+function paintWord(w){const sp=wordSprites[w.id];
+  const S=decayS(w.w.strength,+document.getElementById('decayR').value);
+  if(S<FLOOR){sp.material.color.setHex(0x5a4455);sp.userData.halo.material.color.setHex(0x5a4455);
+    sp.userData.halo.material.opacity=.08;sp.material.opacity=.35;}
+  else{const hot=Math.min(S,1.4)/1.4;
+    sp.material.color.copy(sp.userData.baseCol).lerp(new THREE.Color(0xffffff),hot*.35);
+    sp.material.opacity=.45+hot*.55;
+    sp.userData.halo.material.color.copy(sp.userData.baseCol);
+    sp.userData.halo.material.opacity=(w.tier===0?.5:w.tier===1?.3:.16)*(.4+hot*.6);}}
+function updateDecay(t){document.getElementById('decayVal').textContent=`t = ${t} 天`;
+  words.forEach(paintWord);
+  const live=words.filter(w=>decayS(w.w.strength,+t)>=FLOOR).length;
+  document.getElementById('decayVal').textContent+=`　存活 ${live}/${words.length}`;}
+
+/* ══════════ 拾取 ══════════ */
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
+const tip=document.getElementById('tip'),card=document.getElementById('card');
+function pick(ev){mouse.x=ev.clientX/innerWidth*2-1;mouse.y=-(ev.clientY/innerHeight)*2+1;
+  ray.setFromCamera(mouse,camera);
+  const hits=ray.intersectObjects(wordSprites);return hits.length?wordSprites.indexOf(hits[0].object):-1;}
+canvas.addEventListener('mousemove',ev=>{const id=pick(ev);
+  if(id>=0){const w=words[id];tip.style.display='block';tip.style.left=ev.clientX+14+'px';tip.style.top=ev.clientY-8+'px';
+    tip.textContent=w.text;canvas.style.cursor='pointer';}
+  else{tip.style.display='none';canvas.style.cursor='default';}});
+canvas.addEventListener('click',ev=>{const id=pick(ev);if(id<0){card.style.display='none';return;}
+  runSpread(id);showCard(id);});
+function showCard(id){const w=words[id];
+  const rels=wadj[id].map(eid=>{const e=wedges[eid],o=words[e.src===id?e.dst:e.src];
+    return`<div class="rel">— ${o.text}　<span style="color:${e.etype==='structural'?'#3fd8ff':e.etype==='coactive'?'#3dffa2':'#ff6ad5'}">${e.etype} ${e.conf.toFixed(2)}</span></div>`;}).join('');
+  const S=decayS(w.w.strength,+document.getElementById('decayR').value);
+  card.style.display='block';
+  card.innerHTML=`<h3 style="color:${TIER_COL[w.tier]}">${w.text}</h3>
+   <div class="rel">层级 ${w.tier===0?'核心':w.tier===1?'二级':'三级'} · strength ${S.toFixed(3)} · n_reinforced ${w.n_reinforced}</div>${rels}`;}
+
+function toggleMode(){mode=mode==="recall"?"create":"recall";
+  const b=document.getElementById('bMode');b.textContent=`模式: ${mode}`;b.classList.toggle('on',mode==="create");
+  document.getElementById('sMode').textContent=mode;}
+function resetCam(){camera.position.set(0,40,235);controls.target.set(0,0,0);}
+function updateStats(){document.getElementById('sAtom').textContent=words.length;
+  document.getElementById('sEdge').textContent=wedges.length;}
+
+/* ══════════ 主循环 ══════════ */
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);
+  const t=clock.getElapsedTime();
+  tweens.forEach(tw=>{tw.t+=1/60;const q=tw.t/tw.dur;tw.run(q);if(q>=1){tw.end();tw.done=true;}});
+  for(let i=tweens.length-1;i>=0;i--)if(tweens[i].done)tweens.splice(i,1);
+  wordSprites.forEach((sp,i)=>{const w=words[i];     // 呼吸浮动
+    sp.position.copy(w.pos).add(new THREE.Vector3(0,Math.sin(t*.7+i*1.31)*2.2,0));});
+  shell1.rotation.y=t*.02;shell2.rotation.y=-t*.013;
+  controls.update();renderer.render(scene,camera);}
+updateStats();updateDecay(0);animate();
+setTimeout(()=>{runSpread(0);},1100);   // 开场：从「记忆」点火
+setTimeout(()=>{runSpread(6);},4200);   // 第二波：从「原子」点火
+</script>
+</body>
+</html>
